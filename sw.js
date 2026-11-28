@@ -1,6 +1,6 @@
 // Bank Soalan Peribadi — service worker
 // Naikkan nombor versi setiap kali index.html dikemas kini.
-const CACHE = 'bank-soalan-v2';
+const CACHE = 'bank-soalan-v6';
 const ASAS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
