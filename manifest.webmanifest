@@ -1,0 +1,16 @@
+{
+  "name": "Bank Soalan Peribadi",
+  "short_name": "Bank Soalan",
+  "description": "Simpan soalan mengikut topik, aras dan KBAT. Jana kertas latihan secara rawak.",
+  "lang": "ms",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2140c4",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
