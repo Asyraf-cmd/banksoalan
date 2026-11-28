@@ -153,6 +153,7 @@ ol.pv{margin:0 0 8px;padding-left:26px}ol.pv li{margin-bottom:4px}ol.pv .sk{marg
 @media print{
  body>*:not(#cetak){display:none!important}
  .swap{display:none}
+ .paper .sulit{display:none}
  .paper+.paper{break-before:page}
  #cetak{display:block}
  #cetak .paper{box-shadow:none;max-width:none;padding:0}
@@ -167,6 +168,18 @@ ol.pv{margin:0 0 8px;padding-left:26px}ol.pv li{margin-bottom:4px}ol.pv .sk{marg
 #lock input{text-align:center;font-size:24px;letter-spacing:.3em}
 body.locked header,body.locked main{display:none}
 #btnKunciNow{margin-left:auto}
+/* muka depan, skema OMR, kualiti */
+.omr i.f{background:#151821;color:#fff}
+.paper .sulit{text-align:center;font-family:Arial,sans-serif;font-weight:700;font-size:12px;letter-spacing:.08em;color:#151821;margin:-6px 0 10px}
+.paper .sulit.b{margin:14px 0 -6px}
+.cover .hd{border-bottom:0}.cover .tt{font-size:1.7em}
+.cover .amaran{border:2px solid #151821;text-align:center;font-weight:700;padding:10px;margin:18px 0;letter-spacing:.02em}
+.cover .who span{padding-bottom:8px}
+.cover ol.arh{margin:6px 0 18px;padding-left:22px}
+.cover table{border-collapse:collapse;width:100%;font-size:.92em;margin-top:6px}.cover th,.cover td{border:1px solid #151821;padding:6px 8px;text-align:center}.cover td:first-child,.cover th:first-child{text-align:left}
+.cover .tot td{font-weight:700}
+.qa{font-size:13px;color:var(--red);font-weight:600;margin:0 0 8px}
+.stat button{all:unset;cursor:pointer;display:block}.stat button:focus-visible{outline:3px solid var(--red)}
 #tetapan .setgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));align-items:start}
 #tetapan fieldset{border:0;margin:0}#tetapan legend{font-weight:800;font-size:17px;padding:0;margin-bottom:4px;float:left;width:100%}
 #tetapan .hint{font-size:13px;color:var(--mute);margin:2px 0 0}
@@ -205,6 +218,7 @@ body.locked header,body.locked main{display:none}
     <select id="fKbat" aria-label="KBAT"><option value="">KBAT &amp; bukan</option><option value="1">KBAT sahaja</option><option value="0">Bukan KBAT</option></select>
     <select id="fJenis" aria-label="Jenis"><option value="">Semua jenis</option><option value="obj">Objektif</option><option value="sub">Subjektif</option></select>
     <select id="fTp" aria-label="Tahap Penguasaan"><option value="">Semua TP</option><option value="1">TP1</option><option value="2">TP2</option><option value="3">TP3</option><option value="4">TP4</option><option value="5">TP5</option><option value="6">TP6</option><option value="0">Tiada TP</option></select>
+    <select id="fQa" aria-label="Semakan kualiti"><option value="">Semua (kualiti)</option><option value="kritikal">Perlu semakan</option><option value="skema">Tiada skema</option><option value="ulang">Pilihan berulang / kosong</option><option value="panjang">Jawapan betul terlalu panjang</option><option value="sp">Belum ditag SP</option><option value="tp">Belum ditag TP</option></select>
     <select id="fStat" aria-label="Status"><option value="aktif">Soalan aktif</option><option value="arkib">Diarkib</option><option value="semua">Aktif &amp; arkib</option></select>
   </div>
   <div class="bulk" id="bulk">
@@ -282,7 +296,7 @@ body.locked header,body.locked main{display:none}
       <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
         <div><label class="f" for="gkbat">Min. soalan KBAT</label><input type="number" id="gkbat" min="0" value="2"></div>
         <div><label class="f" for="gversi">Bilangan versi</label><select id="gversi"><option value="1">1 (Set A sahaja)</option><option value="2">2 (Set A, B)</option><option value="3">3 (Set A–C)</option><option value="4">4 (Set A–D)</option></select></div>
-        <div><span class="f">Pilihan</span><div class="seg"><label><input type="checkbox" id="gkocok" checked> Kocok A–D</label></div></div>
+        <div><span class="f">Pilihan</span><div class="seg"><label><input type="checkbox" id="gkocok" checked> Kocok A–D</label><label><input type="checkbox" id="gimbang" checked> Imbangkan jawapan</label></div></div>
       </div>
       <div class="seg"><label><input type="checkbox" id="gsusun"> Kocok susunan soalan</label><label><input type="checkbox" id="gjarang" checked> Utamakan soalan jarang digunakan</label><label><input type="checkbox" id="glabel" checked> Tunjuk label guru</label></div>
       <div><span class="f">Soalan dikunci (wajib masuk)</span><div class="sets" id="gpins"></div></div>
@@ -316,7 +330,7 @@ body.locked header,body.locked main{display:none}
   <div class="grid" style="max-width:820px">
     <div class="panel"><b>Eksport</b><span class="muted">Fail .json mengandungi semua soalan, set tersimpan, templat dan tetapan.</span><button class="btn pri" id="btnEksport">Muat turun sandaran</button><button class="btn" id="btnSalinJson">Salin JSON</button></div>
     <div class="panel"><b>Import</b><span class="muted">Pilih fail sandaran .json. Anda boleh gabungkan atau gantikan bank sedia ada.</span><input type="file" id="fImport" accept=".json,application/json"></div>
-    <div class="panel"><b>Import pukal dari Excel / CSV</b><span class="muted">Satu baris = satu soalan. Muat turun templat, isi dalam Excel, kemudian import fail .xlsx atau .csv.</span><button class="btn" id="btnTemplat">Muat turun templat</button><input type="file" id="fPukal" accept=".xlsx,.xls,.csv"></div>
+    <div class="panel"><b>Import pukal dari Excel / CSV</b><span class="muted">Satu baris = satu soalan. Untuk soalan berstruktur, tulis <b>Subsoalan</b> dalam lajur jenis pada baris di bawah soalan subjektif — setiap baris menjadi (a), (b), (c)… Muat turun templat untuk contoh.</span><button class="btn" id="btnTemplat">Muat turun templat</button><input type="file" id="fPukal" accept=".xlsx,.xls,.csv"></div>
     <div class="panel"><b>Soalan berulang</b><span class="muted">Cari pasangan soalan yang hampir sama (≥ <span id="dupPct">80</span>% perkataan sama) dalam bank.</span><button class="btn" type="button" id="btnDup">Cari soalan berulang</button></div>
     <div class="panel"><b>Kosongkan</b><span class="muted">Padam semua soalan dan set. Eksport dahulu.</span><button class="btn red" id="btnPadamSemua">Padam semua data</button></div>
   </div>
@@ -338,7 +352,7 @@ body.locked header,body.locked main{display:none}
       <div class="two"><div><label class="f">Tajuk kertas<input type="text" data-c="tajuk" placeholder=""></label></div><div><label class="f">Masa<input type="text" data-c="masa" placeholder="cth. 1 jam"></label></div></div>
       <div class="two"><div><label class="f">Min. soalan KBAT<input type="number" data-c="minKbat" data-num min="0" max="99" step="1"></label></div><div><label class="f">Bilangan versi<select data-c="versi" data-num><option value="1">1 (Set A)</option><option value="2">2 (A, B)</option><option value="3">3 (A–C)</option><option value="4">4 (A–D)</option></select></label></div></div>
       <div><span class="f">Bilangan soalan lalai</span><table class="mx"><thead><tr><th>Bahagian</th><th data-aras-lbl="rendah">Rendah</th><th data-aras-lbl="sederhana">Sederhana</th><th data-aras-lbl="tinggi">Tinggi</th></tr></thead><tbody id="c_mxBody"></tbody></table></div>
-      <div class="seg"><label><input type="checkbox" data-c="kocok"> Kocok pilihan A–D</label><label><input type="checkbox" data-c="susun"> Kocok susunan soalan</label><label><input type="checkbox" data-c="jarang"> Utamakan soalan jarang digunakan</label><label><input type="checkbox" data-c="label"> Tunjuk label guru pada pratonton</label></div>
+      <div class="seg"><label><input type="checkbox" data-c="kocok"> Kocok pilihan A–D</label><label><input type="checkbox" data-c="imbang"> Imbangkan taburan jawapan A–D</label><label><input type="checkbox" data-c="susun"> Kocok susunan soalan</label><label><input type="checkbox" data-c="jarang"> Utamakan soalan jarang digunakan</label><label><input type="checkbox" data-c="label"> Tunjuk label guru pada pratonton</label></div>
     </fieldset>
     <fieldset class="panel"><legend>Bahagian kertas</legend>
       <p class="hint" style="margin:0">Susunan di sini menjadi Bahagian A, B, C… pada kertas. Setiap bahagian menerima soalan objektif atau subjektif. Jika ada lebih daripada satu bahagian bagi jenis yang sama, pilih bahagian pada borang soalan.</p>
@@ -348,6 +362,12 @@ body.locked header,body.locked main{display:none}
     <fieldset class="panel"><legend>Teks pada kertas</legend>
       <div><label class="f">Ruang maklumat murid<input type="text" data-c="medan" placeholder="Nama, Kelas"></label><p class=hint>Pisahkan dengan koma, cth. Nama, Kelas, Tarikh, Angka giliran.</p></div>
       <div class="two"><div><label class="f">Penutup kertas soalan<input type="text" data-c="tamat" placeholder=""></label></div><div><label class="f">Penutup skema<input type="text" data-c="tamatSkema" placeholder=""></label></div></div>
+    </fieldset>
+    <fieldset class="panel"><legend>Muka depan &amp; label kertas</legend>
+      <div class="seg"><label><input type="checkbox" data-c="mukaDepan"> Cetak muka depan pada kertas soalan</label><label><input type="checkbox" data-c="jadualPemeriksa"> Jadual markah pemeriksa</label></div>
+      <div><label class="f">Teks amaran muka depan<input type="text" data-c="amaran"></label><p class="hint">Kosongkan untuk tidak memaparkan kotak amaran.</p></div>
+      <div><label class="f">Arahan kepada calon<textarea data-c="arahanUmum" style="min-height:120px"></textarea></label><p class="hint">Satu arahan setiap baris — dinomborkan secara automatik.</p></div>
+      <div><label class="f">Label keselamatan<input type="text" data-c="sulit" placeholder="cth. SULIT"></label><p class="hint">Dicetak di atas dan bawah setiap halaman (Chrome/Edge terkini) serta dalam fail Word. Kosong = tiada.</p></div>
     </fieldset>
     <fieldset class="panel"><legend>Format cetakan</legend>
       <div class="two"><div><label class="f">Jenis huruf<select data-c="fonJenis"><option value="serif">Literata (serif)</option><option value="times">Times New Roman</option><option value="sans">Figtree (sans)</option><option value="arial">Arial</option></select></label></div><div><label class="f">Saiz huruf (px)<input type="number" data-c="fon" data-num min="11" max="22" step="1"></label></div></div>
@@ -443,14 +463,17 @@ function renderBank(){
  fillSel($('#fSub'),uniq(base.map(q=>q.subjek)),'Semua subjek');
  const s=$('#fSub').value;fillSel($('#fTop'),uniq(base.filter(q=>!s||q.subjek===s).map(q=>q.topik)),'Semua topik');
  const t=$('#fTop').value,a=$('#fAras').value,k=$('#fKbat').value,j=$('#fJenis').value,tp=$('#fTp').value,c=$('#fCari').value.trim().toLowerCase();
- const F=base.filter(q=>(!s||q.subjek===s)&&(!t||q.topik===t)&&(!a||q.aras===a)&&(k===''||String(+q.kbat)===k)&&(!j||q.jenis===j)&&(tp===''||String(q.tp||0)===tp)&&(!c||(q.soalan+' '+q.topik+' '+(q.sumber||'')+' '+(q.sp||'')+' '+q.pilihan.join(' ')).toLowerCase().includes(c)));
+ const qa=$('#fQa').value,qaOk=q=>{if(!qa)return true;const m=masalah(q).map(x=>x[0]);return qa==='kritikal'?m.some(x=>KRITIKAL.has(x)):qa==='ulang'?m.includes('ulang')||m.includes('kosong'):m.includes(qa)};
+ const F=base.filter(q=>qaOk(q)&&(!s||q.subjek===s)&&(!t||q.topik===t)&&(!a||q.aras===a)&&(k===''||String(+q.kbat)===k)&&(!j||q.jenis===j)&&(tp===''||String(q.tp||0)===tp)&&(!c||(q.soalan+' '+q.topik+' '+(q.sumber||'')+' '+(q.sp||'')+' '+q.pilihan.join(' ')).toLowerCase().includes(c)));
  LASTF=F;[...SEL].forEach(id=>{if(!Q.some(q=>q.id===id))SEL.delete(id)});
  // statistik (soalan aktif)
  const A=Q.filter(q=>!q.arkib),n=A.length,ar=Q.length-n,cnt=x=>A.filter(q=>q.aras===x).length,kb=A.filter(q=>q.kbat).length,pc=x=>n?x/n*100:0;
  $('#stats').innerHTML=`<div class="stat"><b>${n}</b>soalan aktif${ar?` · ${ar} diarkib`:''}</div>
  <div class="stat"><b>${uniq(A.map(q=>q.subjek+'|'+q.topik)).length}</b>topik · ${uniq(A.map(q=>q.subjek)).length} subjek</div>
  <div class="stat"><b>${cnt('rendah')} · ${cnt('sederhana')} · ${cnt('tinggi')}</b>Rendah · Sederhana · Tinggi<div class="bar">${AK.map((x,i)=>`<i style="width:${pc(cnt(x))}%;background:var(--r${i+1})"></i>`).join('')}</div></div>
- <div class="stat k"><b>${kb}</b>soalan KBAT (${Math.round(pc(kb))}%)<div class="bar"><i style="width:${pc(kb)}%;background:var(--red)"></i></div></div>`;
+ <div class="stat k"><b>${kb}</b>soalan KBAT (${Math.round(pc(kb))}%)<div class="bar"><i style="width:${pc(kb)}%;background:var(--red)"></i></div></div>
+ <div class="stat k"><button type="button" id="statQa"><b>${A.filter(q=>masalah(q).some(x=>KRITIKAL.has(x[0]))).length}</b>perlu semakan kualiti · lihat</button></div>`;
+ $('#statQa').onclick=()=>{$('#fQa').value='kritikal';renderBank()};
  $('#countLine').textContent=F.length===base.length?`Memaparkan semua ${F.length} soalan${st==='arkib'?' diarkib':st==='semua'?'':' aktif'}`:`Memaparkan ${F.length} daripada ${base.length} soalan`;
  const U=usage();$('#list').innerHTML=F.length?F.map(q=>cardHTML(q,U[q.id]||0)).join(''):`<div class="empty">${Q.length?'Tiada soalan sepadan dengan penapis.':'Bank masih kosong. Mulakan dengan tab <b>Tambah soalan</b>.'}</div>`;
  renderBulk();updCurInfo();
@@ -461,10 +484,10 @@ function renderBank(){
 }
 function cardHTML(q,u=0){
  return`<article class="q${q.arkib?' ark':''}${SEL.has(q.id)?' sel':''}"><div class="qm"><label class="selq"><input type="checkbox" data-sel="${esc(q.id)}" ${SEL.has(q.id)?'checked':''} aria-label="Pilih soalan"></label>${q.arkib?'<span class="tag">Diarkib</span>':''}<span class="tag a-${q.aras}">${ARAS[q.aras]}</span>${q.kbat?`<span class="tag kbat">KBAT${q.kemahiran?' · '+esc(q.kemahiran):''}</span>`:''}${q.tp?`<span class="tag tp">TP${q.tp}</span>`:''}${q.sp?`<span class="tag tp">SP ${esc(q.sp)}</span>`:''}<span class="tag">${JENIS[q.jenis]} · ${esc(q.markah)}m</span>${SEK().filter(s=>s.jenis===q.jenis).length>1?`<span class="tag tp">${esc(secName(secOf(q)))}</span>`:''}<span class="muted">${esc(q.subjek)}${q.tingkatan?' · '+esc(q.tingkatan):''} · ${esc(q.topik)}${q.sumber?' · '+esc(q.sumber):''}</span><span class="muted use">${u?`· digunakan dalam ${u} set`:'· belum digunakan'}</span></div>
-<p class="qt">${esc(q.soalan)}</p>${q.gambar?`<img src="${esc(q.gambar)}" alt="Rajah soalan">`:''}
+${(m=>m.length?`<p class="qa">Perlu semakan: ${esc(m.map(x=>x[1]).join('; '))}</p>`:'')(masalah(q).filter(x=>KRITIKAL.has(x[0])))}<p class="qt">${esc(q.soalan)}</p>${q.gambar?`<img src="${esc(q.gambar)}" alt="Rajah soalan">`:''}
 ${q.jenis==='obj'?`<ol class="opts" type="A">${q.pilihan.map((p,i)=>`<li class="${i===q.jawapan?'ans':''}">${esc(p)}</li>`).join('')}</ol>`:(q.bahagian?.length?`<ol class="pv" type="a">${q.bahagian.map(b=>`<li>${esc(b.teks)} <span class="muted">[${esc(b.markah)}m]</span>${b.skema?`<p class="sk">${esc(b.skema)}</p>`:''}</li>`).join('')}</ol>`:'')+(q.skema?`<p class="sk">${esc(q.skema)}</p>`:'')}
 <div class="act"><button class="btn sm" data-e="${esc(q.id)}">Sunting</button><button class="btn sm" data-d="${esc(q.id)}">Duplikat</button>${q.arkib?'':`<button class="btn sm" data-pin="${esc(q.id)}" aria-pressed="${isPin(q.id)}">${isPin(q.id)?'Dikunci ke kertas':'Kunci ke kertas'}</button>`}${q.arkib?'':`<button class="btn sm" data-add="${esc(q.id)}">+ Kertas</button>`}<button class="btn sm" data-ar="${esc(q.id)}">${q.arkib?'Pulihkan':'Arkibkan'}</button><button class="btn sm red" data-x="${esc(q.id)}">Padam</button></div></article>`}
-['#fCari','#fSub','#fTop','#fAras','#fKbat','#fJenis','#fTp','#fStat'].forEach(s=>$(s).addEventListener('input',renderBank));
+['#fCari','#fSub','#fTop','#fAras','#fKbat','#fJenis','#fTp','#fStat','#fQa'].forEach(s=>$(s).addEventListener('input',renderBank));
 $('#list').addEventListener('change',e=>{const id=e.target.dataset.sel;if(!id)return;e.target.checked?SEL.add(id):SEL.delete(id);e.target.closest('.q').classList.toggle('sel',e.target.checked);renderBulk()});
 $('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.pin){const on=togglePin(b.dataset.pin);renderBank();toast(on?'Dikunci — soalan ini wajib masuk kertas seterusnya':'Kunci dibuang');return}
@@ -474,6 +497,14 @@ $('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.d){const q=Q.find(x=>x.id===b.dataset.d);Q.splice(Q.indexOf(q)+1,0,{...structuredClone(q),id:uid(),contoh:false,dicipta:Date.now()});save();renderBank();toast('Soalan diduplikat')}
  if(b.dataset.x){const i=Q.findIndex(x=>x.id===b.dataset.x),q=Q[i];Q.splice(i,1);SEL.delete(q.id);save();renderBank();toast('Soalan dipadam','Batal',()=>{Q.splice(i,0,q);save();renderBank()})}};
 $('#btnBuangContoh').onclick=async()=>{if(await ask('Buang semua soalan contoh? Soalan anda sendiri tidak terjejas.',[{t:'Buang',v:1,c:'red'},{t:'Batal',v:0}])){Q=Q.filter(q=>!q.contoh);save();renderBank()}};
+
+/* ---------- semakan kualiti ---------- */
+const KRITIKAL=new Set(['kosong','ulang','panjang','skema']);
+function masalah(q){const m=[];
+ if(q.jenis==='obj'){const ps=q.pilihan.map(p=>p.trim().toLowerCase()),f=ps.filter(Boolean);if(f.length<4)m.push(['kosong','pilihan jawapan kosong']);if(new Set(f).size<f.length)m.push(['ulang','pilihan jawapan berulang']);
+  const ln=q.pilihan.map(p=>p.trim().length),c=ln[q.jawapan],o=ln.filter((_,i)=>i!==q.jawapan),av=o.reduce((s,x)=>s+x,0)/3;if(c>=15&&c>av*1.6&&o.every(x=>x<c))m.push(['panjang','jawapan betul jauh lebih panjang daripada pilihan lain (mudah diteka)'])}
+ else if(q.bahagian?.length?q.bahagian.some(b=>!b.skema.trim())&&!q.skema.trim():!q.skema.trim())m.push(['skema','tiada skema jawapan']);
+ if(!q.sp)m.push(['sp','belum ditag SP']);if(!q.tp)m.push(['tp','belum ditag TP']);return m}
 
 /* ---------- tindakan pukal ---------- */
 function renderBulk(){const n=SEL.size,vis=LASTF.length&&LASTF.every(q=>SEL.has(q.id));$('#selAll').checked=!!vis;$('#selCount').textContent=n?`${n} soalan dipilih`:'';$('#bulkCtl').hidden=!n}
@@ -567,7 +598,7 @@ $('#gpins').onclick=e=>{const b=e.target.closest('[data-up]');if(!b)return;toggl
 /* templat tetapan */
 const TPL=()=>META.tpl||(META.tpl=[]);
 function renderTpl(){const g=$('#gtpl'),cur=g.value;g.innerHTML=TPL().length?TPL().map(t=>`<option value="${esc(t.id)}">${esc(t.nama)}</option>`).join(''):'<option value="">— belum ada templat —</option>';if(TPL().some(t=>t.id===cur))g.value=cur}
-const ckIds=['gkocok','gsusun','gjarang'];
+const ckIds=['gkocok','gimbang','gsusun','gjarang'];
 $('#tplSimpan').onclick=async()=>{const nama=$('#gtplNama').value.trim();if(!nama){toast('Isi nama templat dahulu');$('#gtplNama').focus();return}
  const mx={};$$('#mx input').forEach(i=>mx[i.id]=+i.value||0);
  const t={id:uid(),nama,sekolah:$('#gsekolah').value,tajuk:$('#gtajuk').value,ting:$('#gting').value,masa:$('#gmasa').value,subjek:$('#gsub').value,topik:$$('#gtops input:checked').map(i=>i.value),mx,kbat:+$('#gkbat').value||0,versi:+$('#gversi').value||1,tp:$$('#gtp input:checked').map(i=>+i.value),ck:Object.fromEntries(ckIds.map(k=>[k,$('#'+k).checked]))};
@@ -602,9 +633,13 @@ async function jana(){if(CUR?.manual&&CUR.items.length&&!await ask('Kertas semas
  $('#janaWarn').innerHTML=(warn.length?`<p class="note">${warn.map(esc).join('<br>')}</p>`:'')+(pinQ.length?`<p class="info">${pinQ.length} soalan dikunci dimasukkan.</p>`:'');renderPaper()}
 const qOf=it=>Q.find(q=>q.id===it.id);
 const secIdx=it=>{const q=qOf(it),s=q&&secOf(q),i=SEK().findIndex(x=>x.id===s);return i<0?99:i};
+function balancedTargets(n){let a=[];for(let t=0;t<80;t++){a=shuffle(Array.from({length:n},(_,i)=>i%4));let ok=true;for(let i=2;i<n;i++)if(a[i]===a[i-1]&&a[i]===a[i-2]){ok=false;break}if(ok)break}return a}
+function permTo(q,d){const o=shuffle([0,1,2,3].filter(x=>x!==q.jawapan));let k=0;return[0,1,2,3].map(x=>x===d?q.jawapan:o[k++])}
+const imbang=()=>$('#gkocok').checked&&$('#gimbang').checked;
+function rebalance(cur){if(!imbang())return;(cur.versi||[]).forEach((V,vi)=>{const objs=V.order.filter(i=>qOf(cur.items[i])?.jenis==='obj'),T=balancedTargets(objs.length);objs.forEach((i,k)=>{const p=permTo(qOf(cur.items[i]),T[k]);if(vi===0||!V.perms)cur.items[i].perm=p;else V.perms[i]=p})})}
 function makeVersi(cur,n){n=Math.min(4,Math.max(1,n||+$('#gversi').value||1));const groups=[...new Set(cur.items.map(secIdx))].sort((a,b)=>a-b),ix=g=>cur.items.map((_,i)=>i).filter(i=>secIdx(cur.items[i])===g);
  cur.versi=[{lbl:'A',order:groups.flatMap(ix),perms:null}];
- for(let v=1;v<n;v++)cur.versi.push({lbl:L[v],order:groups.flatMap(g=>shuffle(ix(g))),perms:cur.items.map(it=>qOf(it)?.jenis==='obj'?newPerm():it.perm)})}
+ for(let v=1;v<n;v++)cur.versi.push({lbl:L[v],order:groups.flatMap(g=>shuffle(ix(g))),perms:cur.items.map(it=>qOf(it)?.jenis==='obj'?newPerm():it.perm)});rebalance(cur)}
 /* susunan manual: items mengikut susunan Set A, kemudian bina semula versi */
 function commitA(items){CUR.items=items;makeVersi(CUR,nV(CUR)>1?nV(CUR):undefined);VI=Math.min(VI,nV(CUR)-1)}
 const orderA=()=>(CUR.versi?.[0]?.order||CUR.items.map((_,i)=>i)).map(i=>CUR.items[i]);
@@ -623,7 +658,7 @@ const lines=m=>`<div class="lines">${'<div></div>'.repeat(nLines(m))}</div>`;
 function paperHTML(cur,mode,lbl,ui,v=0){const R=resolve(cur,v),m=cur.meta,G=groupsOf(R),tot=R.reduce((s,x)=>s+(+x.q.markah||0),0);let no=0;
  const label=(q,sw='')=>lbl||sw?`<div class="lbl">${lbl?`${esc(q.topik)}${q.sp?' · SP '+esc(q.sp):''}${q.tp?' · TP'+q.tp:''} · ${esc(ARAS[q.aras])}${q.kbat?` · <b>KBAT${q.kemahiran?' '+esc(q.kemahiran):''}</b>`:''}`:''}${sw}</div>`:'';
  const head=`<div class="hd">${CFG.logo?`<img class="logo" src="${esc(CFG.logo)}" alt="Logo sekolah">`:''}${m.sekolah?`<div class="sch">${esc(m.sekolah)}</div>`:''}<div class="tt">${esc(m.tajuk)}${setLbl(cur,v)}${mode==='skema'?' — Skema Jawapan':''}</div><div>${esc(m.subjek)}${m.tingkatan?' · '+esc(m.tingkatan):''}${m.masa?' · Masa: '+esc(m.masa):''} · Jumlah markah: ${tot}</div></div>`;
- const who=mode==='kertas'?whoHTML():'';
+ const cov=mode==='kertas'&&CFG.mukaDepan,who=mode==='kertas'&&!cov?whoHTML():'',sul=CFG.sulit?`<div class="sulit">${esc(CFG.sulit)}</div>`:'',sulB=CFG.sulit?`<div class="sulit b">${esc(CFG.sulit)}</div>`:'';
  const qa=({q,perm,i})=>{no++;const pn=isPin(q.id),sw=ui?`<span class="tools"><button class="swap" data-mv="${i}" data-dir="-1" type="button" aria-label="Naikkan soalan ${no}">↑</button><button class="swap" data-mv="${i}" data-dir="1" type="button" aria-label="Turunkan soalan ${no}">↓</button>${pn?'':`<button class="swap" data-sw="${i}" type="button">Tukar</button>`}<button class="swap${pn?' on':''}" data-pin="${esc(q.id)}" type="button">${pn?'Dikunci':'Kunci'}</button><button class="swap rm" data-rm="${i}" type="button">Buang</button></span>`:'';const parts=q.jenis==='sub'&&q.bahagian?.length?q.bahagian:null;
   if(mode==='skema'){const body=q.jenis==='obj'?L[perm.indexOf(q.jawapan)]+' — '+esc(q.pilihan[q.jawapan]):parts?parts.map((b,k)=>`<div class="part"><span>(${PL[k]})</span><span class="txt">${esc(b.skema||'(tiada skema)')}</span><span class="mk">[${esc(b.markah)}m]</span></div>`).join('')+(q.skema?`<div class="txt">${esc(q.skema)}</div>`:''):`<span class="txt">${esc(q.skema||'(tiada skema)')}</span>`;
    return`<div class="pq"><span class="no">${no}.</span><div><div class="skans">${body}</div></div><span class="mk">[${esc(q.markah)}m]</span>${label(q,sw)}</div>`}
@@ -631,9 +666,16 @@ function paperHTML(cur,mode,lbl,ui,v=0){const R=resolve(cur,v),m=cur.meta,G=grou
   return`<div class="pq"><span class="no">${no}.</span><div><div class="txt">${esc(q.soalan)}</div>${q.gambar?`<img src="${esc(q.gambar)}" alt="Rajah soalan ${no}">`:''}${ans}</div><span class="mk">${q.jenis==='sub'&&!parts?`[${esc(q.markah)} markah]`:''}</span>${label(q,sw)}</div>`};
  const secs=G.map((g,k)=>`<h4>Bahagian ${SL[k]} — ${esc(g.s?.nama||'Lain-lain')} (${g.list.length} soalan)</h4>${mode==='kertas'&&g.s?.arahan?`<p class="ins">${esc(g.s.arahan)}</p>`:''}${g.list.map(qa).join('')}`).join('');
  const lost=cur.items.length-R.length;
- return`<div class="paper" style="${paperStyle()}">${head}${who}${secs||(ui?'<p class="muted" style="text-align:center;margin:40px 0;font-family:Figtree,sans-serif">Kertas masih kosong. Tambah soalan dari tab <b>Bank soalan</b> dengan butang <b>+ Kertas</b>.</p>':'')}${lost?`<p class="ins">${lost} soalan dalam set ini telah dipadam daripada bank.</p>`:''}<div class="foot">${esc(mode==='skema'?CFG.tamatSkema:CFG.tamat)}</div>${guruHTML()}</div>`}
+ return`${cov&&R.length?coverHTML(cur,v):''}<div class="paper" style="${paperStyle()}">${sul}${head}${who}${secs||(ui?'<p class="muted" style="text-align:center;margin:40px 0;font-family:Figtree,sans-serif">Kertas masih kosong. Tambah soalan dari tab <b>Bank soalan</b> dengan butang <b>+ Kertas</b>.</p>':'')}${lost?`<p class="ins">${lost} soalan dalam set ini telah dipadam daripada bank.</p>`:''}<div class="foot">${esc(mode==='skema'?CFG.tamatSkema:CFG.tamat)}</div>${guruHTML()}${sulB}</div>`}
+const arahanU=()=>String(CFG.arahanUmum||'').split('\n').map(s=>s.trim()).filter(Boolean);
+function jadualP(cur,v){let no=0;return groupsOf(resolve(cur,v)).map((g,k)=>{const a=no+1;no+=g.list.length;return{b:`${SL[k]}. ${g.s?.nama||'Lain-lain'}`,s:a===no?`${a}`:`${a} – ${no}`,m:g.list.reduce((s,x)=>s+(+x.q.markah||0),0)}})}
+function coverHTML(cur,v=0){const m=cur.meta,J=jadualP(cur,v),tot=J.reduce((s,x)=>s+x.m,0),sul=CFG.sulit?`<div class="sulit">${esc(CFG.sulit)}</div>`:'';
+ return`<div class="paper cover" style="${paperStyle()}">${sul}<div class="hd">${CFG.logo?`<img class="logo" src="${esc(CFG.logo)}" alt="Logo sekolah">`:''}${m.sekolah?`<div class="sch">${esc(m.sekolah)}</div>`:''}<div class="tt">${esc(m.tajuk)}${setLbl(cur,v)}</div><div>${esc(m.subjek)}${m.tingkatan?' · '+esc(m.tingkatan):''}</div>${m.masa?`<div>Masa: ${esc(m.masa)}</div>`:''}</div>
+ ${CFG.amaran?`<div class="amaran">${esc(CFG.amaran)}</div>`:''}${whoHTML()}
+ ${arahanU().length?`<h4>Arahan kepada calon</h4><ol class="arh">${arahanU().map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+ ${CFG.jadualPemeriksa?`<h4>Untuk kegunaan pemeriksa</h4><table><thead><tr><th>Bahagian</th><th>Soalan</th><th>Markah penuh</th><th>Markah diperoleh</th></tr></thead><tbody>${J.map(x=>`<tr><td>${esc(x.b)}</td><td>${x.s}</td><td>${x.m}</td><td></td></tr>`).join('')}<tr class="tot"><td colspan="2">Jumlah</td><td>${tot}</td><td></td></tr></tbody></table>`:''}${CFG.sulit?`<div class="sulit b">${esc(CFG.sulit)}</div>`:''}</div>`}
 function jsuHTML(cur){const R=resolve(cur).map(x=>x.q),G=groupsOf(resolve(cur)),k=R.filter(q=>q.kbat).length;if(!R.length)return'';
- return`<div class="jsu"><h3>Ringkasan kertas</h3><div class="scroll"><table><thead><tr><th>Bahagian</th>${AK.map(a=>`<th class="n">${esc(ARAS[a])}</th>`).join('')}<th class="n">Markah</th><th class="n">Jumlah</th></tr></thead><tbody>${G.map((g,i)=>`<tr><td>${SL[i]}. ${esc(g.s?.nama||'Lain-lain')}</td>${AK.map(a=>`<td class="n">${g.list.filter(x=>x.q.aras===a).length}</td>`).join('')}<td class="n">${g.list.reduce((s,x)=>s+(+x.q.markah||0),0)}</td><td class="n"><b>${g.list.length}</b></td></tr>`).join('')}</tbody></table></div><p class="muted">KBAT: ${k} daripada ${R.length} soalan (${R.length?Math.round(k/R.length*100):0}%) · Topik: ${esc(uniq(R.map(q=>q.topik)).join(', '))}${R.some(q=>q.tp)?` · ${[1,2,3,4,5,6].filter(t=>R.some(q=>q.tp===t)).map(t=>`TP${t}: ${R.filter(q=>q.tp===t).length}`).join(', ')}`:''}${R.some(q=>q.sp)?`<br>SP diliputi: ${esc(uniq(R.map(q=>q.sp)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).join(', '))}`:''}${nV(cur)>1?` · ${nV(cur)} versi (Set ${cur.versi.map(x=>x.lbl).join(', ')})`:''}${cur.manual?' · disusun secara manual':''}</p></div>`}
+ return`<div class="jsu"><h3>Ringkasan kertas</h3><div class="scroll"><table><thead><tr><th>Bahagian</th>${AK.map(a=>`<th class="n">${esc(ARAS[a])}</th>`).join('')}<th class="n">Markah</th><th class="n">Jumlah</th></tr></thead><tbody>${G.map((g,i)=>`<tr><td>${SL[i]}. ${esc(g.s?.nama||'Lain-lain')}</td>${AK.map(a=>`<td class="n">${g.list.filter(x=>x.q.aras===a).length}</td>`).join('')}<td class="n">${g.list.reduce((s,x)=>s+(+x.q.markah||0),0)}</td><td class="n"><b>${g.list.length}</b></td></tr>`).join('')}</tbody></table></div><p class="muted">KBAT: ${k} daripada ${R.length} soalan (${R.length?Math.round(k/R.length*100):0}%) · Topik: ${esc(uniq(R.map(q=>q.topik)).join(', '))}${R.some(q=>q.tp)?` · ${[1,2,3,4,5,6].filter(t=>R.some(q=>q.tp===t)).map(t=>`TP${t}: ${R.filter(q=>q.tp===t).length}`).join(', ')}`:''}${R.some(q=>q.sp)?`<br>SP diliputi: ${esc(uniq(R.map(q=>q.sp)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).join(', '))}`:''}${nV(cur)>1?` · ${nV(cur)} versi (Set ${cur.versi.map(x=>x.lbl).join(', ')})`:''}${cur.manual?' · disusun secara manual':''}${(o=>o.length?`<br>Taburan jawapan objektif (Set ${cur.versi?.[VI]?.lbl||'A'}): ${[0,1,2,3].map(d=>`${L[d]} ${o.filter(x=>x===d).length}`).join(' · ')}`:'')(resolve(cur,VI).filter(x=>x.q.jenis==='obj').map(x=>x.perm.indexOf(x.q.jawapan)))}</p></div>`}
 function renderPaper(){updCurInfo();if(!CUR)return;$('#paperAct').hidden=false;VI=Math.min(VI,nV(CUR)-1);
  $('#gpv').innerHTML=(CUR.versi||[{lbl:'A'}]).map((x,i)=>`<option value="${i}" ${i===VI?'selected':''}>Set ${x.lbl}</option>`).join('');$('#gpvBox').hidden=nV(CUR)<2;$('#btnSemuaVersi').hidden=nV(CUR)<2;
  $('#paper').innerHTML=paperHTML(CUR,radio('pv'),$('#glabel').checked,true,VI)+jsuHTML(CUR)}
@@ -653,13 +695,13 @@ $('#btnJana').onclick=jana;$('#btnSemula').onclick=jana;
 $('#paperAct').addEventListener('change',e=>{if(e.target.name==='pv')renderPaper()});$('#glabel').onchange=renderPaper;
 function printIt(html){$('#cetak').innerHTML=html;try{window.print()}catch(e){}toast('Jika dialog cetak tidak muncul, buka fail HTML terus dalam pelayar.')}
 const cetak=mode=>printIt(paperHTML(CUR,mode,false,false,VI));
-function omrHTML(cur,v=0){const R=resolve(cur,v),m=cur.meta;let no=0;const A=groupsOf(R).flatMap(g=>g.list).map(x=>({...x,no:++no})).filter(x=>x.q.jenis==='obj');
- return`<div class="paper" style="${paperStyle()}"><div class="hd">${CFG.logo?`<img class="logo" src="${esc(CFG.logo)}" alt="Logo sekolah">`:''}${m.sekolah?`<div class="sch">${esc(m.sekolah)}</div>`:''}<div class="tt">${esc(m.tajuk)}${setLbl(cur,v)} — Kertas Jawapan Objektif</div><div>${esc(m.subjek)}${m.tingkatan?' · '+esc(m.tingkatan):''}</div></div>${whoHTML()}<p class="ins">Hitamkan satu bulatan bagi setiap soalan.</p><div class="omr">${A.map(x=>`<div><b>${x.no}.</b>${[...L].map(l=>`<i>${l}</i>`).join('')}</div>`).join('')||'Tiada soalan objektif.'}</div><div class="foot">Markah: ______ / ${A.length}</div></div>`}
+function omrHTML(cur,v=0,sk=false){const R=resolve(cur,v),m=cur.meta;let no=0;const A=groupsOf(R).flatMap(g=>g.list).map(x=>({...x,no:++no})).filter(x=>x.q.jenis==='obj');
+ return`<div class="paper" style="${paperStyle()}"><div class="hd">${CFG.logo?`<img class="logo" src="${esc(CFG.logo)}" alt="Logo sekolah">`:''}${m.sekolah?`<div class="sch">${esc(m.sekolah)}</div>`:''}<div class="tt">${esc(m.tajuk)}${setLbl(cur,v)} — ${sk?'Skema Kertas Jawapan':'Kertas Jawapan Objektif'}</div><div>${esc(m.subjek)}${m.tingkatan?' · '+esc(m.tingkatan):''}</div></div>${sk?'':whoHTML()}<p class="ins">${sk?'Jawapan betul dihitamkan. Cetak pada kertas lutsinar atau letakkan di sebelah kertas jawapan murid untuk semakan pantas.':'Hitamkan satu bulatan bagi setiap soalan.'}</p><div class="omr">${A.map(x=>{const c=x.perm.indexOf(x.q.jawapan);return`<div><b>${x.no}.</b>${[...L].map((l,d)=>`<i class="${sk&&d===c?'f':''}">${l}</i>`).join('')}</div>`}).join('')||'Tiada soalan objektif.'}</div><div class="foot">${sk?`Jumlah soalan objektif: ${A.length}`:`Markah: ______ / ${A.length}`}</div></div>`}
 const needItems=()=>{if(!CUR?.items.length){toast('Kertas masih kosong');return false}return true};
-$('#btnOmr').onclick=()=>needItems()&&printIt(omrHTML(CUR,VI));
+$('#btnOmr').onclick=async()=>{if(!needItems())return;const v=await ask('Cetak kertas jawapan objektif:',[{t:'Kertas jawapan murid',v:'k',c:'pri'},{t:'Skema kertas jawapan',v:'s'},{t:'Batal',v:''}]);if(v)printIt(omrHTML(CUR,VI,v==='s'))};
 $('#btnCetak').onclick=()=>needItems()&&cetak('kertas');$('#btnSkema').onclick=()=>needItems()&&cetak('skema');
-$('#btnSemuaVersi').onclick=async()=>{const v=await ask('Cetak semua versi — pilih kandungan:',[{t:'Kertas soalan',v:'kertas',c:'pri'},{t:'Skema',v:'skema'},{t:'Kertas jawapan',v:'omr'},{t:'Batal',v:''}]);if(!v)return;
- printIt(CUR.versi.map((_,i)=>v==='omr'?omrHTML(CUR,i):paperHTML(CUR,v,false,false,i)).join(''))};
+$('#btnSemuaVersi').onclick=async()=>{const v=await ask('Cetak semua versi — pilih kandungan:',[{t:'Kertas soalan',v:'kertas',c:'pri'},{t:'Skema',v:'skema'},{t:'Kertas jawapan',v:'omr'},{t:'Skema kertas jawapan',v:'omrs'},{t:'Batal',v:''}]);if(!v)return;
+ printIt(CUR.versi.map((_,i)=>v.startsWith('omr')?omrHTML(CUR,i,v==='omrs'):paperHTML(CUR,v,false,false,i)).join(''))};
 function teks(cur,v=0){const R=resolve(cur,v),m=cur.meta;let s=`${m.sekolah?m.sekolah+'\n':''}${m.tajuk}${setLbl(cur,v)}\n${m.subjek}${m.tingkatan?' · '+m.tingkatan:''}${m.masa?' · Masa: '+m.masa:''}\n\n${medan().map(f=>f+': ____________').join('   ')}\n`,sk='\n\nSKEMA JAWAPAN\n';let no=0;
  groupsOf(R).forEach((g,gi)=>{s+=`\nBAHAGIAN ${SL[gi]} — ${(g.s?.nama||'Lain-lain').toUpperCase()}\n${g.s?.arahan?g.s.arahan+'\n':''}`;
  g.list.forEach(({q,perm})=>{const i=no++,parts=q.jenis==='sub'&&q.bahagian?.length?q.bahagian:null;s+=`\n${i+1}. ${q.soalan}${q.jenis==='sub'&&!parts?` [${q.markah} markah]`:''}\n`;
@@ -690,7 +732,15 @@ async function buildDocx(cur,parts){const D=await loadDocx(),font=/sans|arial/.t
   if(m.sekolah)ch.push(P(run(m.sekolah,{bold:true}),{alignment:D.AlignmentType.CENTER}));
   ch.push(P(run(`${m.tajuk}${setLbl(cur,v)}${mode==='skema'?' — Skema Jawapan':''}`,{bold:true,size:Math.round(size*1.35)}),{alignment:D.AlignmentType.CENTER,spacing:{before:60,after:60}}));
   ch.push(P(run(`${m.subjek}${m.tingkatan?' · '+m.tingkatan:''}${m.masa?' · Masa: '+m.masa:''} · Jumlah markah: ${tot}`),{alignment:D.AlignmentType.CENTER,border:{bottom:{style:D.BorderStyle.SINGLE,size:12,color:'151821',space:6}},spacing:{after:200}}));
-  if(mode==='kertas')medan().forEach(f=>ch.push(P([...run(f+': '),new D.TextRun({text:'\t'})],{tabStops:[{type:D.TabStopType.RIGHT,position:W,leader:D.LeaderType.DOT}],spacing:{after:80}})));
+  if(mode==='kertas'&&CFG.mukaDepan){const J=jadualP(cur,v),c0=[];
+   if(CFG.amaran)c0.push(P(run(CFG.amaran,{bold:true}),{alignment:D.AlignmentType.CENTER,border:{top:{style:D.BorderStyle.SINGLE,size:12,color:'151821',space:6},bottom:{style:D.BorderStyle.SINGLE,size:12,color:'151821',space:6},left:{style:D.BorderStyle.SINGLE,size:12,color:'151821',space:6},right:{style:D.BorderStyle.SINGLE,size:12,color:'151821',space:6}},spacing:{before:240,after:360}}));
+   medan().forEach(f=>c0.push(P([...run(f+': '),new D.TextRun({text:'\t'})],{tabStops:[{type:D.TabStopType.RIGHT,position:W,leader:D.LeaderType.DOT}],spacing:{after:160}})));
+   if(arahanU().length){c0.push(P(run('Arahan kepada calon',{bold:true}),{spacing:{before:300,after:100}}));arahanU().forEach((x,k)=>c0.push(P([new D.TextRun(`${k+1}.\t`),...run(x)],{tabStops:[{type:D.TabStopType.LEFT,position:IN}],indent:{left:IN,hanging:IN},spacing:{after:60}})))}
+   if(CFG.jadualPemeriksa){const cw=[Math.round(W*.34),Math.round(W*.2),Math.round(W*.2),W-Math.round(W*.34)-2*Math.round(W*.2)],c=(t,b,w)=>new D.TableCell({width:{size:w,type:D.WidthType.DXA},children:[P(run(String(t),{bold:b}),{alignment:D.AlignmentType.CENTER,spacing:{before:60,after:60}})]});
+    c0.push(P(run('Untuk kegunaan pemeriksa',{bold:true}),{spacing:{before:300,after:100}}));
+    c0.push(new D.Table({width:{size:W,type:D.WidthType.DXA},columnWidths:cw,rows:[new D.TableRow({children:['Bahagian','Soalan','Markah penuh','Markah diperoleh'].map((t,k)=>c(t,true,cw[k]))}),...J.map(x=>new D.TableRow({children:[x.b,x.s,x.m,''].map((t,k)=>c(t,false,cw[k]))})),new D.TableRow({children:['Jumlah','',J.reduce((s,x)=>s+x.m,0),''].map((t,k)=>c(t,true,cw[k]))})]}))}
+   c0.push(P([new D.PageBreak()]));c0.push(P(run(`${m.tajuk}${setLbl(cur,v)} · ${m.subjek}${m.tingkatan?' · '+m.tingkatan:''}`,{bold:true}),{alignment:D.AlignmentType.CENTER,border:{bottom:{style:D.BorderStyle.SINGLE,size:6,color:'151821',space:4}},spacing:{after:120}}));ch.push(...c0)}
+  if(mode==='kertas'&&!CFG.mukaDepan)medan().forEach(f=>ch.push(P([...run(f+': '),new D.TextRun({text:'\t'})],{tabStops:[{type:D.TabStopType.RIGHT,position:W,leader:D.LeaderType.DOT}],spacing:{after:80}})));
   groupsOf(R).forEach((g,gi)=>{ch.push(P(run(`Bahagian ${SL[gi]} — ${g.s?.nama||'Lain-lain'} (${g.list.length} soalan)`,{bold:true}),{border:{bottom:{style:D.BorderStyle.SINGLE,size:6,color:'151821',space:2}},spacing:{before:280,after:80},keepNext:true}));
    if(mode==='kertas'&&g.s?.arahan)ch.push(P(run(g.s.arahan,{italics:true,size:Math.round(size*.9)}),{spacing:{after:140}}));
    g.list.forEach(({q,perm})=>{no++;const parts=q.jenis==='sub'&&q.bahagian?.length?q.bahagian:null,tabs=[{type:D.TabStopType.LEFT,position:IN},{type:D.TabStopType.RIGHT,position:W}],hang={left:IN,hanging:IN};
@@ -707,7 +757,7 @@ async function buildDocx(cur,parts){const D=await loadDocx(),font=/sans|arial/.t
     else ch.push(...lineP(IN,nLines(q.markah)))})});
   ch.push(P(run(mode==='skema'?CFG.tamatSkema:CFG.tamat,{bold:true}),{alignment:D.AlignmentType.CENTER,border:{top:{style:D.BorderStyle.SINGLE,size:6,color:'151821',space:6}},spacing:{before:360}}));
   if(CFG.tunjukGuru&&CFG.guru)ch.push(P(run('Disediakan oleh: '+CFG.guru,{size:Math.round(size*.85)}),{alignment:D.AlignmentType.RIGHT}));
-  return{properties:{page:{size:{width:11906,height:16838},margin:{top:mm,right:mm,bottom:mm,left:mm}}},footers:{default:new D.Footer({children:[P([new D.TextRun({children:[D.PageNumber.CURRENT],size:Math.round(size*.8)})],{alignment:D.AlignmentType.CENTER})]})},children:ch}}
+  return{properties:{page:{size:{width:11906,height:16838},margin:{top:mm,right:mm,bottom:mm,left:mm}}},headers:CFG.sulit?{default:new D.Header({children:[P(run(CFG.sulit,{bold:true,size:Math.round(size*.8)}),{alignment:D.AlignmentType.CENTER})]})}:undefined,footers:{default:new D.Footer({children:[P([...(CFG.sulit?[new D.TextRun({text:CFG.sulit,bold:true,size:Math.round(size*.8)}),new D.TextRun({text:'\t',size:Math.round(size*.8)})]:[]),new D.TextRun({children:[D.PageNumber.CURRENT],size:Math.round(size*.8)})],{alignment:CFG.sulit?undefined:D.AlignmentType.CENTER,tabStops:CFG.sulit?[{type:D.TabStopType.RIGHT,position:W}]:undefined})]})},children:ch}}
  return new D.Document({creator:CFG.guru||'Bank Soalan Peribadi',title:cur.meta.tajuk,styles:{default:{document:{run:{font,size},paragraph:{spacing:{line:Math.round(240*Math.max(1,(+CFG.jarak||1.55)-.25))}}}}},sections:parts.map(([v,mode])=>section(v,mode))})}
 $('#btnWord').onclick=async()=>{if(!needItems())return;const many=nV(CUR)>1,lbl=many?` (Set ${CUR.versi[VI].lbl})`:'';
  const c=await ask(`Muat turun fail Word${lbl} — pilih kandungan:`,[{t:'Kertas soalan',v:'k',c:'pri'},{t:'Skema',v:'s'},{t:'Kertas + skema',v:'ks'},...(many?[{t:'Semua versi + skema',v:'all'}]:[]),{t:'Batal',v:''}]);if(!c)return;
@@ -736,19 +786,29 @@ function csvParse(t){const rows=[];let r=[],f='',q=false;t=t.replace(/^\uFEFF/,'
  for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===sep){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}
  if(f||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.some(v=>v.trim()))}
 const loadXLSX=()=>window.XLSX?Promise.resolve(window.XLSX):new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>res(window.XLSX);s.onerror=()=>rej(new Error('Pustaka Excel gagal dimuat (perlu internet kali pertama)'));document.head.append(s)});
+const gget=o=>k=>String(o[Object.keys(o).find(x=>x.trim().toLowerCase()===k.toLowerCase())]??'').trim();
+function parseRows(objs){const ok=[],bad=[];let last=null;
+ objs.forEach((o,i)=>{const n=i+2,g=gget(o);
+  if(/^(sub\s*-?\s*soalan|\(?[a-j]\))$/i.test(g('jenis'))){
+   if(!last||last.jenis!=='sub'){bad.push(`Baris ${n}: subsoalan tanpa soalan subjektif di atasnya`);return}
+   if(!g('soalan')){bad.push(`Baris ${n}: subsoalan tiada teks`);return}
+   if(last.bahagian.length>=PL.length){bad.push(`Baris ${n}: melebihi ${PL.length} subsoalan`);return}
+   last.bahagian.push({teks:g('soalan'),markah:+g('markah')||1,skema:g('skema')});last.markah=last.bahagian.reduce((s,b)=>s+b.markah,0);return}
+  const r=rowToQ(o,n);if(r.q){ok.push(r.q);last=r.q}else{bad.push(r.err);last=null}});
+ return{ok,bad}}
 function rowToQ(o,n){const g=k=>String(o[Object.keys(o).find(x=>x.trim().toLowerCase()===k.toLowerCase())]??'').trim();
  const j=/^s/i.test(g('jenis'))?'sub':'obj',ar=g('aras').toLowerCase(),aras=ar.startsWith('r')?'rendah':ar.startsWith('t')?'tinggi':'sederhana',kb=/^(ya|y|1|true|kbat)$/i.test(g('kbat'));
  const q=norm({subjek:g('subjek'),tingkatan:g('tingkatan'),topik:g('topik'),jenis:j,aras,kbat:kb,kemahiran:kb?(g('kemahiran')||'Mengaplikasi'):'',markah:g('markah')||(j==='sub'?2:1),soalan:g('soalan'),pilihan:['A','B','C','D'].map(g),jawapan:Math.max(0,'ABCD'.indexOf(g('jawapan').toUpperCase().slice(0,1))),skema:g('skema'),sumber:g('sumber'),seksyen:(n=>SEK().find(s=>s.nama.toLowerCase()===n.toLowerCase()&&s.jenis===j)?.id||'')(g('bahagian')),sp:g('sp'),tp:+(g('tp').match(/[1-6]/)||[0])[0]});
  const e=[];if(!g('subjek'))e.push('subjek');if(!g('topik'))e.push('topik');if(!q.soalan)e.push('soalan');if(j==='obj'&&q.pilihan.some(p=>!p))e.push('pilihan A–D');if(j==='obj'&&!/^[A-D]/i.test(g('jawapan')))e.push('jawapan A–D');
  return e.length?{err:`Baris ${n}: tiada ${e.join(', ')}`}:{q}}
-$('#btnTemplat').onclick=()=>{const ex=[['Sains','T1','Sel','Objektif','Rendah','Tidak','','1','Struktur manakah mengawal aktiviti sel?','Nukleus','Vakuol','Sitoplasma','Membran sel','A','','Buku teks','2.1.1','1'],['Sains','T1','Sel','Subjektif','Tinggi','Ya','Menganalisis','3','Terangkan mengapa sel akar tiada kloroplas.','','','','','','Akar tidak menerima cahaya; tiada fotosintesis berlaku.','','2.1.3','4']];
+$('#btnTemplat').onclick=()=>{const ex=[['Sains','T1','Sel','Objektif','Rendah','Tidak','','1','Struktur manakah mengawal aktiviti sel?','Nukleus','Vakuol','Sitoplasma','Membran sel','A','','Buku teks','2.1.1','1'],['Sains','T1','Sel','Subjektif','Tinggi','Ya','Menganalisis','3','Terangkan mengapa sel akar tiada kloroplas.','','','','','','Akar tidak menerima cahaya; tiada fotosintesis berlaku.','','2.1.3','4'],['Sains','T1','Sel','Subjektif','Sederhana','Tidak','','','Rajah menunjukkan sebuah sel tumbuhan.','','','','','','','Buku teks','2.1.2','2'],['','','','Subsoalan','','','','1','Namakan struktur P.','','','','','','Dinding sel'],['','','','Subsoalan','','','','2','Nyatakan satu fungsi struktur P.','','','','','','Memberi bentuk tetap kepada sel / menyokong sel']];
  const q=v=>/[",;\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v,csv='\uFEFF'+[COLS,...ex].map(r=>r.map(q).join(',')).join('\r\n');
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='templat-bank-soalan.csv';document.body.append(a);a.click();a.remove()}catch(e){toast('Muat turun disekat')}};
 $('#fPukal').onchange=async e=>{const f=e.target.files[0];if(!f)return;let objs;
  try{if(/\.csv$/i.test(f.name)){const rows=csvParse(await f.text()),hd=rows.shift()||[];objs=rows.map(r=>Object.fromEntries(hd.map((h,i)=>[h,r[i]??''])))}
   else{const X=await loadXLSX(),wb=X.read(await f.arrayBuffer(),{type:'array'});objs=X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:'',raw:false})}}
  catch(x){toast(x.message||'Fail tidak dapat dibaca');e.target.value='';return}
- const res=objs.map((o,i)=>rowToQ(o,i+2)),ok=res.filter(r=>r.q).map(r=>r.q),bad=res.filter(r=>r.err).map(r=>r.err);
+ const {ok,bad}=parseRows(objs);
  const dups=new Set(),seen=[];ok.forEach(q=>{if(findDup(q,[...Q,...seen]).length)dups.add(q);seen.push(q)});
  const v=await ask(`${ok.length} soalan sah ditemui${dups.size?` — ${dups.size} daripadanya mungkin berulang dengan soalan sedia ada`:''}${bad.length?`; ${bad.length} baris diabaikan (${bad.slice(0,3).join('; ')}${bad.length>3?'…':''})`:''}. Tambah ke bank?`,ok.length?[...(dups.size?[{t:'Langkau yang berulang',v:2,c:'pri'}]:[]),{t:dups.size?'Tambah semua':'Tambah',v:1,c:dups.size?'':'pri'},{t:'Batal',v:0}]:[{t:'Tutup',v:0}]);
  if(v===2){const add=ok.filter(q=>!dups.has(q));Q.push(...add);await save();storeInfo();toast(`${add.length} soalan ditambah, ${dups.size} dilangkau`);e.target.value='';return}
@@ -768,7 +828,7 @@ async function storeInfo(){let s=`${Q.length} soalan · ${SETS.length} set tersi
 /* ---------- tetapan ---------- */
 const DEF_CFG={sekolah:'',guru:'',tunjukGuru:false,logo:'',tajuk:'Latihan Pengukuhan',masa:'1 jam',minKbat:2,versi:1,
  mx:{'n-obj-rendah':4,'n-obj-sederhana':3,'n-obj-tinggi':1,'n-sub-rendah':1,'n-sub-sederhana':1,'n-sub-tinggi':1},kocok:true,susun:false,jarang:true,label:true,
- medan:'Nama, Kelas',seksyen:[{id:'obj',nama:'Objektif',jenis:'obj',arahan:'Jawab semua soalan. Pilih satu jawapan yang paling tepat.'},{id:'sub',nama:'Subjektif',jenis:'sub',arahan:'Jawab semua soalan di ruang yang disediakan.'}],kunciMinit:0,tamat:'KERTAS SOALAN TAMAT',tamatSkema:'SKEMA TAMAT',
+ medan:'Nama, Kelas',imbang:true,mukaDepan:false,amaran:'JANGAN BUKA KERTAS SOALAN INI SEHINGGA DIBERITAHU',arahanUmum:'Tulis nama dan kelas anda pada ruang yang disediakan.\nJawab semua soalan dalam setiap bahagian.\nTulis jawapan anda di ruang yang disediakan dalam kertas soalan ini.\nMarkah bagi setiap soalan ditunjukkan dalam kurungan.',jadualPemeriksa:true,sulit:'',seksyen:[{id:'obj',nama:'Objektif',jenis:'obj',arahan:'Jawab semua soalan. Pilih satu jawapan yang paling tepat.'},{id:'sub',nama:'Subjektif',jenis:'sub',arahan:'Jawab semua soalan di ruang yang disediakan.'}],kunciMinit:0,tamat:'KERTAS SOALAN TAMAT',tamatSkema:'SKEMA TAMAT',
  fonJenis:'serif',fon:16,jarak:1.55,margin:16,garis:1,arasLbl:{rendah:'Rendah',sederhana:'Sederhana',tinggi:'Tinggi'},kem:['Mengaplikasi','Menganalisis','Menilai','Mencipta'],markahObj:1,markahSub:2,dup:80,ingat:14,tema:'auto'};
 let CFG=structuredClone(DEF_CFG);
 const FONTS={serif:'Literata,Georgia,serif',times:"'Times New Roman',Times,serif",sans:'Figtree,Arial,sans-serif',arial:'Arial,Helvetica,sans-serif'};
@@ -783,9 +843,10 @@ function applyCfg(){Object.assign(ARAS,CFG.arasLbl);KEM.splice(0,KEM.length,...C
  $$('[data-aras-lbl]').forEach(el=>el.textContent=ARAS[el.dataset.arasLbl]);
  const fk=$('#fkem'),cur=fk.value;fk.innerHTML=KEM.map(k=>`<option>${esc(k)}</option>`).join('');if(KEM.includes(cur))fk.value=cur;
  if(CFG.tema==='light'||CFG.tema==='dark')document.documentElement.dataset.theme=CFG.tema;else delete document.documentElement.dataset.theme;
- $('#pageStyle').textContent=`@media print{@page{margin:${Math.min(40,Math.max(5,+CFG.margin||16))}mm}}`;$('#dupPct').textContent=+CFG.dup||80}
+ const cs=s=>String(s).replace(/[\\"]/g,'\\$&').replace(/[\n\r]/g,' '),sb=CFG.sulit?`@top-center{content:"${cs(CFG.sulit)}";font:700 9pt Arial,sans-serif;letter-spacing:.08em}@bottom-center{content:"${cs(CFG.sulit)}";font:700 9pt Arial,sans-serif;letter-spacing:.08em}`:'';
+ $('#pageStyle').textContent=`@media print{@page{margin:${Math.min(40,Math.max(5,+CFG.margin||16))}mm;${sb}@bottom-right{content:counter(page);font:9pt Arial,sans-serif}}}`;$('#dupPct').textContent=+CFG.dup||80}
 function cfgToJana(){$('#gsekolah').value=CFG.sekolah;$('#gtajuk').value=CFG.tajuk;$('#gmasa').value=CFG.masa;$('#gkbat').value=CFG.minKbat;$('#gversi').value=CFG.versi;
- $('#gkocok').checked=CFG.kocok;$('#gsusun').checked=CFG.susun;$('#gjarang').checked=CFG.jarang;$('#glabel').checked=CFG.label;Object.entries(CFG.mx).forEach(([id,v])=>{const i=document.getElementById(id);if(i)i.value=v})}
+ $('#gkocok').checked=CFG.kocok;$('#gimbang').checked=CFG.imbang;$('#gsusun').checked=CFG.susun;$('#gjarang').checked=CFG.jarang;$('#glabel').checked=CFG.label;Object.entries(CFG.mx).forEach(([id,v])=>{const i=document.getElementById(id);if(i)i.value=v})}
 function renderSekForm(){$('#c_sek').innerHTML=SEK().map((s,k)=>`<div class="sekrow"><b>${SL[k]}</b><input type="text" data-sk="nama" data-k="${k}" value="${esc(s.nama)}" aria-label="Nama bahagian ${SL[k]}"><select data-sk="jenis" data-k="${k}" aria-label="Jenis bahagian ${SL[k]}"><option value="obj" ${s.jenis==='obj'?'selected':''}>Objektif</option><option value="sub" ${s.jenis==='sub'?'selected':''}>Subjektif</option></select><input class="ar" type="text" data-sk="arahan" data-k="${k}" value="${esc(s.arahan)}" placeholder="Arahan bahagian (kosong = tiada)" aria-label="Arahan bahagian ${SL[k]}"><div class="ac"><button type="button" class="btn sm" data-skmv="${k}" data-dir="-1" aria-label="Naikkan">↑</button><button type="button" class="btn sm" data-skmv="${k}" data-dir="1" aria-label="Turunkan">↓</button><button type="button" class="btn sm red" data-skrm="${k}">Buang</button></div></div>`).join('');$('#c_sekTambah').hidden=SEK().length>=8;
  $('#c_mxBody').innerHTML=SEK().map((s,k)=>`<tr><th>${SL[k]}. ${esc(s.nama)}</th>${AK.map(a=>`<td><input type="number" min="0" data-num data-c="mx.n-${esc(s.id)}-${a}" value="${esc(CFG.mx['n-'+s.id+'-'+a]??0)}" aria-label="${esc(s.nama)} ${esc(ARAS[a])}"></td>`).join('')}</tr>`).join('')}
 function sekChanged(){saveCfg();renderSekForm();renderMx();fillSek();renderPaper();renderBank()}
@@ -800,7 +861,7 @@ $('#c_sekTambah').onclick=()=>{SEK().push({id:uid(),nama:'Bahagian baharu',jenis
 function renderCfgForm(){renderSekForm();renderPinStat();$$('#tetapan [data-c]').forEach(el=>{const v=getP(CFG,el.dataset.c);if(el.type==='checkbox')el.checked=!!v;else if(el.dataset.c==='kem')el.value=v.join('\n');else el.value=v??''});
  $('#c_logoPrev').hidden=!CFG.logo;$('#c_logoPrev').src=CFG.logo||'';$('#c_logoBuang').hidden=!CFG.logo}
 let cfgT;function saveCfg(msg){META.cfg=CFG;clearTimeout(cfgT);cfgT=setTimeout(()=>{save();toast(msg||'Tetapan disimpan')},600)}
-const JANA_KEYS=['sekolah','tajuk','masa','minKbat','versi','kocok','susun','jarang','label'];
+const JANA_KEYS=['sekolah','tajuk','masa','minKbat','versi','kocok','imbang','susun','jarang','label'];
 $('#tetapan').addEventListener('input',e=>{const el=e.target,k=el.dataset.c;if(!k)return;let v;
  if(el.type==='checkbox')v=el.checked;else if('num' in el.dataset)v=el.value===''||!isFinite(+el.value)?getP(DEF_CFG,k):+el.value;
  else if(k==='kem'){v=el.value.split('\n').map(s=>s.trim()).filter(Boolean);if(!v.length)v=[...DEF_CFG.kem]}else v=el.value;
